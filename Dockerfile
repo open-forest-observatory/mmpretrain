@@ -30,3 +30,8 @@ RUN conda run -n open-mmlab pip install 'setuptools<59'
 
 # Activate the conda environment by default for all subsequent commands
 ENV PATH="/opt/conda/envs/open-mmlab/bin:$PATH"
+
+# Stop the Intel OpenMP library that conda installs with PyTorch from pinning every dataloader worker
+# to the same CPU core, which makes adding workers useless. Do not use "disabled", which crashes the
+# workers.
+ENV KMP_AFFINITY=none
